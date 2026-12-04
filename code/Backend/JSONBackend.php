@@ -22,25 +22,13 @@ abstract class JSONBackend
     use Configurable;
 
     /**
-     * @var string
-     */
-    protected $operand;
-
-    /**
-     * @var JSONText
-     */
-    protected $jsonText;
-
-    /**
      * JSONBackend constructor.
      *
      * @param string $operand
      * @param JSONText $jsonText
      */
-    public function __construct($operand, $jsonText)
+    public function __construct(protected $operand, protected $jsonText)
     {
-        $this->operand = $operand;
-        $this->jsonText = $jsonText;
     }
 
     /**

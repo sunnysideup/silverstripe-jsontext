@@ -11,6 +11,8 @@
 
 namespace PhpTek\JSONText\Backend;
 
+use RecursiveIteratorIterator;
+use RecursiveArrayIterator;
 use PhpTek\JSONText\Exception\JSONTextInvalidArgsException;
 
 class PostgresJSONBackend extends JSONBackend
@@ -89,14 +91,14 @@ class PostgresJSONBackend extends JSONBackend
         $vals = \array_values($operandAsArray);
         
         if (\count($keys) > 1 || \count($vals) > 1) {
-            $msg = 'Sorry. I can\'t handle complex operands.';
+            $msg = "Sorry. I can't handle complex operands.";
             throw new JSONTextInvalidArgsException($msg);
         }
 
         $source = $this->jsonText->getStoreAsArray();
-        $sourceAsIterator = new \RecursiveIteratorIterator(
-            new \RecursiveArrayIterator($source),
-            \RecursiveIteratorIterator::SELF_FIRST
+        $sourceAsIterator = new RecursiveIteratorIterator(
+            new RecursiveArrayIterator($source),
+            RecursiveIteratorIterator::SELF_FIRST
         );
         
         $data = [];

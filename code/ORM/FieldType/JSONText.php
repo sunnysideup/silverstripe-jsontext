@@ -99,7 +99,7 @@ class JSONText extends DBString
     /**
      * A representation of this field's data as a {@link JSONStore} object.
      *
-     * @var \Peekmo\JsonPath\JsonStore
+     * @var JsonStore
      */
     protected $jsonStore;
 
@@ -167,7 +167,7 @@ class JSONText extends DBString
     /**
      * Returns the value of this field as an iterable.
      *
-     * @return \Peekmo\JsonPath\JsonStore
+     * @return JsonStore
      * @throws JSONTextException
      */
     public function getJSONStore()
@@ -387,8 +387,9 @@ class JSONText extends DBString
      */
     private function marshallQuery($args, $type = 1)
     {
-        $operator = $expression = $args[0];
-        $operand = isset($args[1]) ? $args[1] : null;
+        $operator = $args[0];
+        $expression = $args[0];
+        $operand = $args[1] ?? null;
         $operatorParamIsValid = $type === self::JSONTEXT_QUERY_OPERATOR;
         $expressionParamIsValid = $type === self::JSONTEXT_QUERY_JSONPATH;
 
@@ -548,7 +549,7 @@ class JSONText extends DBString
             return false;
         }
 
-        if (is_string($value) && strlen($value) === 0) {
+        if (is_string($value) && $value === '') {
             return true;
         }
 
@@ -593,17 +594,19 @@ class JSONText extends DBString
     {
         if (is_float($val)) {
             return DBField::create_field('Float', $val);
-        } else if (is_bool($val)) {
+        }
+        if (is_bool($val)) {
             $value = ($val === true ? 1 : 0);
             return DBField::create_field('Boolean', $value);
-        } else if (is_int($val)) {
-            return DBField::create_field('Int', $val);
-        } else if (is_string($val)) {
-            return DBField::create_field('Varchar', $val);
-        } else {
-            // Default to just returning empty val (castToDBField() is used exclusively from within a loop)
-            return $val;
         }
+        if (is_int($val)) {
+            return DBField::create_field('Int', $val);
+        }
+        if (is_string($val)) {
+            return DBField::create_field('Varchar', $val);
+        }
+        // Default to just returning empty val (castToDBField() is used exclusively from within a loop)
+        return $val;
     }
 
 }

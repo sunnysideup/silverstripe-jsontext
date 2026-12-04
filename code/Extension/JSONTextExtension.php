@@ -44,16 +44,16 @@
 
 namespace PhpTek\JSONText\Extension;
 
+use SilverStripe\Core\Extension;
+use SilverStripe\Forms\FieldList;
 use PhpTek\JSONText\Exception\JSONTextException;
 use PhpTek\JSONText\ORM\FieldType\JSONText;
 use SilverStripe\CMS\Controllers\CMSPageEditController;
 use SilverStripe\Control\Controller;
 use SilverStripe\Control\Director;
-use SilverStripe\ORM\DataExtension;
-use PhpTek\JSONText\Exception\JSONTextConfigException;
 use SilverStripe\Core\ClassInfo;
 
-class JSONTextExtension extends DataExtension
+class JSONTextExtension extends Extension
 {
 
     public function __construct()
@@ -75,15 +75,13 @@ class JSONTextExtension extends DataExtension
      */
     public function onBeforeWrite()
     {
-        parent::onBeforeWrite();
-
         $owner = $this->getOwner();
         $controller = Controller::curr();
         $postVars = $controller->getRequest()->postVars();
         $fieldMap = $this->getJSONFields();
         $doUpdate = (
             count($postVars) &&
-            !empty($fieldMap)
+            $fieldMap !== []
         );
 
         if (!$doUpdate) {
@@ -96,6 +94,7 @@ class JSONTextExtension extends DataExtension
                 $this->updateJSON($postVars, $owner);
             }
         }
+        return null;
     }
 
     /**
@@ -117,7 +116,7 @@ class JSONTextExtension extends DataExtension
 
             foreach ($mappedFields as $fieldName) {
                 if (!isset($postVars[$fieldName])) {
-                    $msg = sprintf('%s doesn\'t exist in POST data.', $fieldName);
+                    $msg = sprintf("%s doesn't exist in POST data.", $fieldName);
                     throw new JSONTextException($msg);
                 }
 
@@ -138,12 +137,12 @@ class JSONTextExtension extends DataExtension
      * @param  FieldList $fields
      * @return void
      */
-    public function updateCMSFields(\SilverStripe\Forms\FieldList $fields)
+    public function updateCMSFields(FieldList $fields)
     {
         $owner = $this->getOwner();
         $jsonFieldMap = $this->getJSONFields();
 
-        if (empty($jsonFieldMap)) {
+        if ($jsonFieldMap === []) {
             return;
         }
 

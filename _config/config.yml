@@ -4,7 +4,7 @@ Name: 'jsontextconfig'
 
 SilverStripe\Core\Injector\Injector:
   JSONText:
-    class: \phptek\JSONText\ORM\FieldType\JSONText
+    class: PhpTek\JSONText\ORM\FieldType\JSONText
     backend: postgres
   JSONTextExtension:
-    class: \phptek\JSONText\Extensions\JSONTextExtension
+    class: PhpTek\JSONText\Extension\JSONTextExtension

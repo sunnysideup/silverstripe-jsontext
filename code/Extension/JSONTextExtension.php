@@ -76,7 +76,7 @@ class JSONTextExtension extends Extension
     public function onBeforeWrite()
     {
         $owner = $this->getOwner();
-        $controller = Controller::has_curr() ? Controller::curr() : null;
+        $controller = Controller::curr();
         $postVars = $controller ? $controller->getRequest()->postVars() : [];
         $fieldMap = $this->getJSONFields();
         $doUpdate = (
